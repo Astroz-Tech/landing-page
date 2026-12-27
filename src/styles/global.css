@@ -319,6 +319,13 @@ pre code {
     animation: none;
   }
 
+  /* Media frame placeholder. A 45° hatch in the hairline token reserves the
+     16:10 box for an entry with no artwork, so the card reads as a slot rather
+     than a broken image, and the label states the export size to send. */
+  .media-hatch {
+    background-image: repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 8px);
+  }
+
   .link-underline {
     position: relative;
   }

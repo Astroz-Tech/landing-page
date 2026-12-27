@@ -1,19 +1,15 @@
 ---
 import { badgeVariants } from "$lib/components/ui/badge/index";
-import { buttonVariants } from "$lib/components/ui/button/index";
 import BaseLayout from "../layouts/base-layout.astro";
-import BlogRow from "../components/molecules/blog-row.astro";
+import BlogCard from "../components/molecules/blog-card.astro";
+import ContactCta from "../components/molecules/contact-cta.astro";
 import SectionHeader from "../components/molecules/section-header.astro";
-import SocialCard from "../components/molecules/social-card.astro";
 import { getBlogPosts } from "../lib/blog";
 import { organizationJsonLd } from "../lib/json-ld";
-import { site } from "../lib/site";
-import { getSocialPosts } from "../lib/social";
 
 const siteUrl = Astro.site;
 if (!siteUrl) throw new Error("Set `site` in astro.config.mjs");
 
-const social = await getSocialPosts();
 const posts = (await getBlogPosts()).slice(0, 3);
 
 const pillars = [
@@ -44,7 +40,7 @@ const workSteps = [
   },
   {
     title: "PUBLICATION AND EDUCATION",
-    body: "Sharing the results of our innovation is a key aspect of our work. We do not simply create and store them; rather, we seek to explore various platforms on which to publish our work. We also ensure that we share the insights gained from this learning and development process in the form of educational case studies. We do this because we want these innovative products not only to deliver tangible benefits, but also to inspire others to start innovating through the concepts and ideas we share.",
+    body: "Sharing the results of our innovation is a key aspect of our work. We do not simply create and store them. We look for the platforms where the work can be published. We also ensure that we share the insights gained from this learning and development process in the form of educational case studies. We do this because we want these innovative products not only to deliver tangible benefits, but also to inspire others to start innovating through the concepts and ideas we share.",
   },
 ];
 
@@ -64,10 +60,10 @@ const organization = organizationJsonLd(siteUrl);
       >
         ASTROZ TECH.
       </h1>
-      <p class="reveal mt-6 max-w-[48ch] text-lg leading-[1.65] text-muted-foreground text-pretty">
-        We are dedicated to developing open-source software innovations. By publishing and
-        launching projects, we are committed to contributing to the development of intellectual
-        property in the future.
+      <p class="reveal mt-6 max-w-[48ch] text-justify text-lg leading-[1.65] text-muted-foreground hyphens-auto">
+        We are dedicated to developing potential innovations through open collaboration. By
+        publishing and launching projects, we are committed to contributing to the development of
+        intellectual property in the future.
       </p>
     </div>
   </section>
@@ -80,7 +76,7 @@ const organization = organizationJsonLd(siteUrl);
         <h2 class="font-semibold text-[clamp(2rem,3.5vw,3rem)] leading-[1.1] tracking-[-0.025em]">
           MOVEMENT PILLARS
         </h2>
-        <p class="mt-5 text-muted-foreground text-pretty">
+        <p class="mt-5 text-justify text-muted-foreground hyphens-auto">
           In developing our software innovations, we prioritise open, collaborative and
           communicative learning, guided by six core working principles.
         </p>
@@ -104,11 +100,11 @@ const organization = organizationJsonLd(siteUrl);
         <h2 class="font-semibold text-[clamp(2rem,3.5vw,3rem)] leading-[1.1] tracking-[-0.025em]">
           OUR MISSION
         </h2>
-        <p class="mt-5 max-w-[65ch] text-muted-foreground text-pretty">
+        <p class="mt-5 max-w-[65ch] text-justify text-muted-foreground hyphens-auto">
           Driven by a desire to create a comfortable environment for innovation, we aim to provide
           a space where people can have the courage to propose ideas and bring them to fruition.
         </p>
-        <p class="mt-4 max-w-[65ch] text-muted-foreground text-pretty">
+        <p class="mt-4 max-w-[65ch] text-justify text-muted-foreground hyphens-auto">
           For us, technological development is an opportunity that must be pursued fairly so that
           it can be harnessed for the benefit of many.
         </p>
@@ -125,7 +121,7 @@ const organization = organizationJsonLd(siteUrl);
           WORKFLOW
         </h2>
         <p class="max-w-[34ch] justify-self-end text-right text-muted-foreground text-pretty">
-          Five steps, repeated until the thing works.
+          Five steps, repeated until the work holds.
         </p>
       </div>
     </div>
@@ -149,7 +145,7 @@ const organization = organizationJsonLd(siteUrl);
                 {step.title}
               </h3>
             </div>
-            <p class="max-w-[65ch] text-[0.9375rem] leading-[1.65] text-muted-foreground text-pretty">
+            <p class="max-w-[65ch] text-justify text-[0.9375rem] leading-[1.65] text-muted-foreground hyphens-auto">
               {step.body}
             </p>
           </li>
@@ -159,18 +155,20 @@ const organization = organizationJsonLd(siteUrl);
   </section>
 
   {
-    social.length > 0 && (
+    posts.length > 0 && (
       <section class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
         <div class="reveal">
           <SectionHeader
-            title="FROM THE FEED"
-            intro="Short updates from X, GitHub, Instagram, and LinkedIn. Newest first."
+            title="FROM THE BLOG"
+            intro="Field notes from the work: what we researched, what we tested, and what we learned along the way."
+            actionHref="/blog"
+            actionLabel="Read the blog"
           />
         </div>
-        <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {social.map((entry, index) => (
-            <li class:list={["reveal", index > 3 ? "reveal-3" : index > 1 ? "reveal-2" : ""]}>
-              <SocialCard entry={entry} />
+        <ul class="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {posts.map((entry, index) => (
+            <li class:list={["reveal", index > 0 ? "reveal-2" : ""]}>
+              <BlogCard entry={entry} />
             </li>
           ))}
         </ul>
@@ -178,56 +176,5 @@ const organization = organizationJsonLd(siteUrl);
     )
   }
 
-  {
-    posts.length > 0 && (
-      <section class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
-        <div class="reveal">
-          <SectionHeader
-            title="FROM THE BLOG"
-            intro="Write-ups from workshops, builds, and decisions we got wrong."
-            actionHref="/blog"
-            actionLabel="Read the blog"
-          />
-        </div>
-        <div>
-          {posts.map((entry, index) => (
-            <div class:list={["reveal", index > 1 ? "reveal-2" : ""]}>
-              <BlogRow entry={entry} />
-            </div>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  <section class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
-    <div class="reveal relative rounded-lg border border-border bg-card">
-      <span class="cta-tick left-0 top-0 border-l border-t" aria-hidden="true"></span>
-      <span class="cta-tick right-0 top-0 border-r border-t" aria-hidden="true"></span>
-      <span class="cta-tick bottom-0 left-0 border-b border-l" aria-hidden="true"></span>
-      <span class="cta-tick bottom-0 right-0 border-b border-r" aria-hidden="true"></span>
-
-      <div class="flex flex-col items-center p-8 text-center md:p-12 lg:p-16">
-        <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-primary">
-          GET IN TOUCH
-        </p>
-        <h2
-          class="mt-5 max-w-[30ch] font-semibold text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[1.15] tracking-[-0.025em] text-balance"
-        >
-          Have a problem worth building on? Tell us about it.
-        </h2>
-
-        <a
-          href={`mailto:${site.email}`}
-          class={buttonVariants({
-            size: "lg",
-            class:
-              "reveal reveal-2 mt-10 w-full font-semibold duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:w-auto md:mt-12",
-          })}
-        >
-          Email us
-        </a>
-      </div>
-    </div>
-  </section>
+  <ContactCta />
 </BaseLayout>

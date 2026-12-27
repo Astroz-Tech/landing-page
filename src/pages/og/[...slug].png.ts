@@ -17,6 +17,7 @@ interface OgPath {
 export async function getStaticPaths(): Promise<OgPath[]> {
   return [
     { params: { slug: "home" }, props: { title: "ASTROZ TECH.", eyebrow: "Astroz" } },
+    { params: { slug: "about" }, props: { title: "ABOUT US", eyebrow: "Astroz" } },
     { params: { slug: "blog" }, props: { title: "OUR BLOG", eyebrow: "Astroz" } },
     {
       params: { slug: "projects" },

@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+
+const chapters = [
+  { id: "founding", index: "01", title: "THE FOUNDING" },
+  { id: "beginning", index: "02", title: "THE BEGINNING" },
+  { id: "stories", index: "03", title: "THREE STORIES" },
+];
+
+const stories = [
+  [
+    "Entering an IT degree in 2023 as a high-school graduate, adapting to application development took a long time. Understanding what an application is meant to do came before understanding how it is built.",
+    "Watching classmates move toward very different careers raised a better question: how does each person turn IT knowledge into a strength of their own? The search led to intelligence science, NLP, and neuroscience, studied at the fundamentals since 2024 and now one of the conceptual foundations of Astroz-Tech.",
+  ],
+  [
+    "Drawn to data from the first semester in 2023, this path never saw data as a pile of numbers. Data is potential: something to be worked into insight and opportunity across many parts of life.",
+    "Challenges, chances, and the experience of doing the work sharpened that interest, and it now shapes how Astroz-Tech reads opportunity: understand the need first, then see what an idea could become.",
+  ],
+  [
+    "Programming has been part of this path since high school and is still being developed. Freelance work and technical mentoring in a department community made it clear that technology should not aim at technical perfection alone.",
+    "The ambition is a technology ecosystem that is more harmonious, more efficient, and more inventive, not perfect but genuinely useful and needed. That is what lets Astroz-Tech move with precision in development.",
+  ],
+];
+
+---
+
+<BaseLayout
+  title="About | Astroz"
+  description="Astroz-Tech grew out of three different paths into technology, and one belief: every idea deserves room to be explored."
+  ogImage="/og/about.png"
+>
+  <section class="mx-auto max-w-6xl px-6 pt-16 md:px-8 md:pt-24">
+    <div class="flex flex-col items-center text-center">
+      <p
+        class="reveal font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted-foreground"
+      >
+        ABOUT US
+      </p>
+      <h1
+        class="reveal mt-4 max-w-[24ch] font-semibold text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] tracking-[-0.03em] text-balance"
+      >
+        It began with three different stories of learning technology.
+      </h1>
+      <p
+        class="reveal reveal-2 mt-6 max-w-[48ch] text-lg leading-[1.65] text-muted-foreground text-pretty"
+      >
+        Astroz-Tech grew out of restlessness, personal experience, and the curiosity about
+        technology innovation that pushes us to explore, and to give everyone a real chance to
+        collaborate.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14 md:px-8 md:py-20">
+    <figure class="reveal">
+      <div class="overflow-hidden rounded-lg border border-border bg-muted">
+        <img
+          src="/about/origin.jpg"
+          width="1400"
+          height="788"
+          alt="Three founders in suits in a bright office: the one in front smiles at the camera and gives a thumbs up while the other two raise their hands behind him."
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full"
+        />
+      </div>
+      <figcaption
+        class="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground"
+      >
+        Illustration: three founders in discussion. A meme image sourced from the internet
+        (Pinterest), used here as a stand-in.
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-6 pb-20 md:px-8 md:pb-28">
+    <div class="lg:grid lg:grid-cols-[11rem_1fr] lg:items-start lg:gap-16 xl:grid-cols-[13rem_1fr]">
+      <nav
+        class="mb-14 border-t border-border pt-5 lg:sticky lg:top-24 lg:mb-0 lg:self-start"
+        aria-label="Chapters"
+      >
+        <p class="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+          CHAPTERS
+        </p>
+        <ol class="mt-4 flex flex-col gap-1 border-l border-border">
+          {
+            chapters.map((chapter) => (
+              <li>
+                <a
+                  href={`#${chapter.id}`}
+                  class="-ml-px flex min-h-9 items-baseline gap-2 border-l border-transparent py-1 pl-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-foreground"
+                >
+                  <span class="text-primary">{chapter.index}</span>
+                  <span>{chapter.title}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="flex min-w-0 flex-col gap-20 md:gap-28">
+        <section id="founding" class="scroll-mt-24">
+          <header class="reveal border-t border-border pt-6">
+            <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-primary">
+              01
+            </p>
+            <h2 class="mt-3 font-semibold text-3xl leading-tight tracking-[-0.025em] md:text-4xl">
+              THE FOUNDING
+            </h2>
+          </header>
+
+          <div class="mt-8 grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-14">
+            <p
+              aria-hidden="true"
+              class="font-mono text-[clamp(2.75rem,7vw,4.5rem)] leading-none tracking-[-0.05em] text-muted-foreground/30"
+            >
+              08<span class="text-primary/40">.</span>2026
+            </p>
+            <div class="reveal">
+              <p class="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+                AUGUST 2026
+              </p>
+              <p class="mt-4 max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground text-pretty">
+                Astroz-Tech started from a restlessness each of us carried about our own experience
+                of an IT career. We had each arrived by a different route, and we had each watched
+                knowledge go unused around us. In August 2026, carrying those three experiences, we
+                agreed to build it as a startup and, at the same time, a community.
+              </p>
+              <p class="mt-4 max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground text-pretty">
+                The founding aim is narrow: to shelter an idea no matter how small, and turn it
+                into a real application that answers the problem behind it. We are not just chasing
+                a business opportunity or a return. We want the application itself to be a journey of
+                knowledge: learning material for other people, and the reason someone stops
+                believing that an idea is too weak to be built just because it lives only in their
+                head.
+              </p>
+
+              <blockquote class="mt-8 border-l-2 border-primary pl-5">
+                <p class="max-w-[52ch] font-medium text-pretty">
+                  Every idea has a chance to become something meaningful when it is given room to
+                  be explored and made real.
+                </p>
+              </blockquote>
+
+              <p class="mt-8 max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground text-pretty">
+                Astroz-Tech exists so that ideas are not only thought about, but built, tested,
+                studied, and turned into something useful. Because for us, technology is not only
+                about what can be built, but about how much knowledge, opportunity, and benefit
+                can be created through building it.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid gap-16 md:grid-cols-2 md:gap-x-10">
+          <section id="beginning" class="scroll-mt-24">
+            <header class="reveal border-t border-border pt-6">
+              <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-primary">
+                02
+              </p>
+              <h2 class="mt-3 font-semibold text-2xl leading-tight tracking-[-0.02em] md:text-3xl">
+                THE BEGINNING
+              </h2>
+            </header>
+            <div class="reveal reveal-2 mt-6 flex flex-col gap-4">
+              <p class="text-justify text-[0.9375rem] leading-[1.7] text-muted-foreground hyphens-auto">
+                It didn't start out as a plan. It began as a shared curiosity about the world
+                around us. We saw friends building careers and life stories that were completely
+                different, despite having studied the same subject.
+              </p>
+              <p class="text-justify text-[0.9375rem] leading-[1.7] text-muted-foreground hyphens-auto">
+                Those differences are at the heart of it all. That is why we have sought to bring
+                together perspectives and experiences that complement one another for
+                Astroz-Tech.
+              </p>
+            </div>
+          </section>
+
+          <section id="stories" class="scroll-mt-24">
+            <header class="reveal border-t border-border pt-6">
+              <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-primary">
+                03
+              </p>
+              <h2 class="mt-3 font-semibold text-2xl leading-tight tracking-[-0.02em] md:text-3xl">
+                THREE STORIES
+              </h2>
+              <p class="mt-3 text-justify text-[0.9375rem] leading-[1.7] text-muted-foreground hyphens-auto">
+                Three routes into the same field, and one shared question: what is this knowledge
+                for?
+              </p>
+            </header>
+
+            <ol class="reveal reveal-2 mt-6 border-t border-border" aria-label="Stories into technology">
+              {
+                stories.map((paragraphs, index) => (
+                  <li class="border-b border-border py-5 first:pt-4">
+                    <h3 class="font-mono text-[0.625rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                      {`STORY ${String(index + 1).padStart(2, "0")}`}
+                    </h3>
+                    <div class="mt-2 flex flex-col gap-2.5">
+                      {paragraphs.map((paragraph) => (
+                        <p class="text-justify text-[0.9375rem] leading-[1.7] text-muted-foreground hyphens-auto">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</BaseLayout>

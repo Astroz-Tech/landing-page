@@ -100,19 +100,22 @@ Astroz copy, and are excluded:
 | Route | Purpose | Nav label |
 |---|---|---|
 | `/` | Home: hero, pillars + mission, workflow, feed, blog, contact | Home |
+| `/about` | About: who we are, why we exist, how we work, where to find us | About |
 | `/blog` | Blog index: heading, list, empty state | Blog |
 | `/blog/[slug]` | Blog entry | — |
 | `/projects` | Project index: heading, card grid | Projects |
 
-Three top-level routes only: **Home**, **Blog**, **Projects**. Contact is a `mailto:` action, not a
-fourth route. There is one language; no locale prefix.
+Four top-level routes: **Home**, **About**, **Blog**, **Projects**. Contact is a `mailto:` action,
+not a fifth route. There is one language; no locale prefix.
 
 ```mermaid
 flowchart LR
-  Home["/"] --> Blog["/blog"]
+  Home["/"] --> About["/about"]
+  Home --> Blog["/blog"]
   Blog --> Post["/blog/[slug]"]
   Home --> Projects["/projects"]
   Home -. "Contact us" .-> Mail["mailto:"]
+  About -. "Email us" .-> Mail
 ```
 
 Adding an MDX file under `public/blog/` produces entries with no other change.
@@ -125,7 +128,7 @@ the bar rather than on the space between the wordmark and the controls.
 - Left: `AZ` logomark, links home. `/assets/logo-navy.png` (navy ink) in light
   mode, `/assets/logo-white.png` (foreground ink) in dark mode; swapped with `dark:hidden` /
   `dark:block`, no JavaScript. 32px tall, transparent background, `alt="Astroz"`.
-- Centre: `Home`, `Blog`, `Projects` — in that order.
+- Centre: `Home`, `About`, `Blog`, `Projects` — in that order.
 - Right: theme toggle, `Donate` button.
 - `Donate` opens a QR popover anchored under the button's right edge — the native
   `popover` attribute driven by `popovertarget`, no JavaScript. Top layer, so the sticky header's
@@ -146,7 +149,7 @@ the bar rather than on the space between the wordmark and the controls.
 right, `w-[85vw] max-w-sm`, `bg-background`, `overflow-y-auto` so the QR panel can extend it.
 
 - Header: mono label `MENU` in `Label` style over a `border-b` hairline. No large display title.
-- Links: `Home`, `Blog`, `Projects` at 18px semibold (`text-lg`), `min-h-14`, one per row, each
+- Links: `Home`, `About`, `Blog`, `Projects` at 18px semibold (`text-lg`), `min-h-14`, one per row, each
   with a `border-b` hairline. No numbering, no icons. Active route `text-foreground` via
   `aria-current="page"`; inactive `text-muted-foreground`. Hover translates the label 4px.
 - Footer of the sheet: `Donate` button, then a `ghost` `Close menu` button, `px-5 py-5`, pinned
@@ -436,9 +439,8 @@ No role line and no stack tags: the card is year, title, summary, destination.
 | 1 | Hero | Full viewport height below the sticky header; single column, vertically centred: h1, lead |
 | 2 | Pillars + mission | `border-y` band, two columns: pillars on the left, mission on the right |
 | 3 | Workflow | Title and right-aligned subtitle, then a five-step roadmap |
-| 4 | Social feed | Section header, then a card grid from the `social` collection |
-| 5 | Blog preview | Section header with a link to the blog, then the three newest rows |
-| 6 | Contact CTA | Centred card: h2, then the contact button |
+| 4 | Blog preview | Section header with a link to the blog, then up to three cards from the `blog` collection |
+| 5 | Contact CTA | Centred card: h2, then the contact button |
 
 **Hero**
 
@@ -452,20 +454,35 @@ No role line and no stack tags: the card is year, title, summary, destination.
 - No image, no eyebrow above the h1, no tag row, and no action buttons: the lead is the only hero
   body below the h1.
 
-**Social feed**
+**Blog preview**
 
-- H2 `FROM THE FEED`; intro paragraph. Section header reuses `SectionHeader`, no action link.
-- Cards come from the `social` collection, newest first, drafts excluded. The whole section is
-  omitted when the collection has no entries.
-- Grid `md:grid-cols-2 xl:grid-cols-3`, `gap-6`, equal-height cards.
-- Card: `<a>` to `url`, `target="_blank"`, `rel="noopener noreferrer"`, `rounded-lg border
-  border-border bg-card`, hover lift −2px plus `border-primary/40`, matching `project-card`.
-- Thumbnail frame: `aspect-[16/10]`, `object-cover`, `loading="lazy"`, `decoding="async"`,
-  `alt=""` (the title carries the meaning), hairline under the frame.
-- Meta row: platform icon + platform name + `·` + date, mono 11px uppercase
-  `tracking-[0.12em]`, `text-muted-foreground`.
-- Title `h3` at `text-xl font-semibold`; description `text-sm text-muted-foreground`, clamped to
-  two lines; `ArrowUpRight` sits bottom-right, no label.
+- H2 `FROM THE BLOG`; intro paragraph: `Field notes from the work: what we researched, what we
+  tested, and what we learned along the way.` Section header reuses `SectionHeader` with an action
+  link to `/blog`, label `Read the blog`.
+- Cards: `getBlogPosts()` sliced to the three newest, rendered with `BlogCard` at `h3`.
+- Grid `md:grid-cols-2 xl:grid-cols-3`, `gap-6`, `items-stretch`, equal-height cards. Fewer
+  than three entries simply leaves the trailing cells empty; cells are never stretched or
+  re-flowed to fill the row.
+- Card: `<article>` with `rounded-lg border border-border bg-card`, hover lift −2px plus
+  `border-primary/40`, matching `project-card`. No shadow.
+- **Anatomy, top to bottom:** meta row, title, summary, arrow row, then the media frame. The image
+  sits below the text, under a `border-t` hairline; it is never a top banner. This keeps the
+  headline at the optical top of the card and lets a row of cards read as text first.
+- Media frame: `aspect-[16/10] border-t border-border bg-muted`. Artwork comes from
+  `getBlogImage(entry)`: frontmatter `image` wins, otherwise the first `/blog/images/...` image in
+  the MDX body (`<img src>` or `![alt](src)`) is used, so a post that documents an event inline
+  still has a preview. Off-site URLs are ignored on purpose. With artwork the frame holds an
+  `object-cover` image (`loading="lazy"`, `decoding="async"`, `alt=""` — the title carries the
+  meaning). Without it, the frame carries the `.media-hatch` 45° hairline pattern and a centred
+  mono `1200×630` label, so the slot reads as reserved artwork rather than a broken image.
+- Meta row: `BLOG` + `·` + date, mono 11px uppercase `tracking-[0.12em]`,
+  `text-muted-foreground`.
+- Title `h3` at `text-xl font-semibold`, its link stretched over the whole card
+  (`after:absolute after:inset-0`) so the entire surface is one target; description
+  `text-sm text-muted-foreground`, clamped to two lines; an `ArrowRight` sits bottom-right
+  above a hairline, no label. `ArrowRight`, not `ArrowUpRight`: the card opens an internal
+  route in the same tab.
+- The whole section is omitted when there are no published entries.
 
 **Pillars + mission**
 
@@ -519,7 +536,106 @@ No role line and no stack tags: the card is year, title, summary, destination.
   `mt-10 md:mt-12`, full width below `sm` and auto width above it.
 - No address in the markup, no secondary button, and no form.
 
-### 9.2 Blog index (`/blog`)
+### 9.2 About (`/about`)
+
+- Purpose: the page that answers "where did this come from and who is behind it". It carries no
+  metrics, no testimonials, no client logos, and no team photographs.
+- Section order: intro with facts row, chapter index, origin image, `THE BEGINNING`, `THREE PATHS`,
+  `THE FOUNDING`, `WHAT WE BELIEVE`. The page ends after the last chapter: there is no `FIND US`
+  band and no contact CTA, because those live on the home page and in the footer.
+- Voice: first person plural for the group, third person for each founder. No invented dates,
+  awards, or numbers beyond what the founders supplied.
+
+**Intro**
+
+- Centred masthead, the way the opening page of a history is set: eyebrow mono `ABOUT US` in
+  `text-primary`, H1 at Display L capped at `24ch`, lead at `48ch`. The stack is
+  `flex flex-col items-center text-center`, so the headline sits on the page's optical centre line.
+- H1: `It began with three different paths into technology.`
+- Lead: `Astroz-Tech grew out of restlessness, personal experience, and the wish to see
+  technology become an open space for exploration — for anyone.`
+- Container `max-w-6xl px-6 pt-16 md:px-8 md:pt-24`. There is no second column: the facts table
+  that used to sit beside the H1 is now the row below it.
+
+**Facts row**
+
+- Directly under the lead, `mt-12 md:mt-16`: a `<dl>` of three facts, `grid-cols-3`, capped at
+  `max-w-3xl` and centred, with `border-y border-border`.
+- Each cell `flex flex-col gap-1 px-3 py-4 md:px-6 md:py-5`; every cell after the first carries
+  `border-l border-border`.
+- Label mono 10px uppercase `tracking-[0.12em] text-muted-foreground`; value mono 11px uppercase
+  `tracking-[0.08em] text-foreground`.
+- The three facts are `FOUNDED · AUG 2026`, `FOUNDERS · 03`, `FORM · STARTUP + COMMUNITY`. No
+  other numbers are introduced.
+
+**Chapter index**
+
+- Sits under the hero and above the origin image, so a reader can jump to any chapter without
+  scrolling through the whole page. There is no sticky side rail: this index replaces it.
+- `<nav aria-label="Chapters">` at `max-w-6xl px-6 pt-12 md:px-8 md:pt-16`, inner
+  `flex flex-col gap-4 border-y border-border py-5 md:flex-row md:items-center md:gap-8`.
+- Label `CHAPTERS` in `Label` style at `md:w-24 md:shrink-0`.
+- `<ol>` `grid flex-1 grid-cols-2 gap-x-6 gap-y-1 md:grid-cols-4`. Each entry is an anchor with a
+  mono `01`–`04` in `text-primary` followed by the chapter title, `min-h-9`, an underline that
+  appears on hover in `border-primary`, `text-muted-foreground` turning `text-foreground`.
+
+**Origin image**
+
+- Full container width, `rounded-lg border border-border bg-muted`, `h-auto w-full`.
+- Source `/about/origin.jpg` at 1400×788 with explicit `width`/`height` (no CLS),
+  `loading="lazy"`, `decoding="async"`. The alt text names the scene and what the whiteboard
+  says; it is not "an illustration of our team".
+- Caption below in `Label` style, `mt-4`: the four commitments written on the board.
+- The image is an illustration, not a photograph: it is the one place where DESIGN §4's
+  documentary-image rule is relaxed, and it is labelled as a board sketch rather than evidence.
+
+**The beginning**
+
+- Hairline top border, the `01` eyebrow in `text-primary`, then H2 `THE BEGINNING`. No band and no
+  second column: the chapter runs as one column so the measure stays at `65ch`.
+- Two paragraphs at `max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground`.
+- Content explains that the three founders arrived differently, and states outright that the
+  paths are told separately rather than merged into one founding myth.
+
+**Three paths**
+
+- `SectionHeader` with H2 `THREE PATHS` and intro
+  `Three people, three ways into the same field, and one shared question about what it is for.`
+- Not a timeline and not three cards: `<ol>` with `aria-label="Founder paths into technology"`,
+  `border-t border-border`, each `<li>` `border-b border-border py-10`.
+- Each entry is a single column: the name as `h3` at `text-lg font-semibold`, then its paragraphs
+  at `mt-3`, `max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground`.
+- Three entries in this order: `Axelo`, `Purnama`, `Hamdan`. Copy is the founders' own account,
+  condensed but not rewritten into marketing lines.
+- No initials, no monogram, no year label, and no sequence number per entry. Two treatments were
+  tried and retired: a large two-letter monogram (`AX`, `PU`, `HA`) read as a badge rather than a
+  person, and a year column (`2023`, `2023`, `ONGOING`) put a status where the other two rows put
+  a date. The name alone is the entry point.
+
+**The founding**
+
+- Hairline top border, the `03` eyebrow, then H2 `THE FOUNDING`. Same one-column treatment as the
+  other chapters, plus the oversized `08.2026` set at `clamp(2.75rem,7vw,4.5rem)` in
+  `text-muted-foreground/30` as a watermark above the prose, `aria-hidden` because the same date
+  is stated in words in the eyebrow `AUGUST 2026` directly below it.
+- Paragraphs at `max-w-[65ch] text-[0.9375rem] leading-[1.7] text-muted-foreground`, a
+  `border-l-2 border-primary pl-5` pull quote at `52ch` (the one belief), then a closing
+  paragraph.
+- The pull quote is not italic; it is `font-medium` in `text-foreground`.
+
+**What we believe**
+
+- Hairline top border, the `04` eyebrow, then H2 `WHAT WE BELIEVE` and intro
+  `Four commitments that decide what we pick up and how we finish it.` No action link.
+- Ruled `<dl>`, not a card grid: each row is
+  `grid gap-2 border-t border-border py-6 lg:grid-cols-[3rem_14rem_1fr] lg:gap-6`, so the number,
+  title, and body sit in three columns only where there is room for them.
+- Each row: mono sequence `01`–`04`, uppercase 15px semibold title, `max-w-[60ch]` body at 15px /
+  `1.7` in `text-muted-foreground`. Below `lg` the three parts stack: number, title, then body.
+- Four titles: `ROOM TO EXPLORE`, `A PRODUCT IS NOT THE POINT`, `NOTHING IS TOO SMALL`,
+  `MEASURED BY WHAT IT CREATES`.
+
+### 9.3 Blog index (`/blog`)
 
 - H1 `OUR BLOG`, intro paragraph.
 - Rows from `getBlogPosts()`, newest first, separated by hairlines.
@@ -527,7 +643,7 @@ No role line and no stack tags: the card is year, title, summary, destination.
   written.`, a body line, and `Back to home`. The panel is required; do not hide the section.
 - No featured block, no filters, no pagination, no category or reading-time metadata.
 
-### 9.3 Blog entry (`/blog/[slug]`)
+### 9.4 Blog entry (`/blog/[slug]`)
 
 - Container `max-w-3xl`.
 - Date in mono, uppercase.
@@ -537,14 +653,14 @@ No role line and no stack tags: the card is year, title, summary, destination.
 - No summary dek, category badge, reading time, citation block, tags, or prev/next navigation.
 - OG image is the shared blog card: `/og/blog.png`.
 
-### 9.4 Projects index (`/projects`)
+### 9.5 Projects index (`/projects`)
 
 - H1 `OUR PROJECTS`, intro paragraph.
 - Grid: 2 columns `md`, 3 columns `xl`, `gap-6`.
 - Cards from `getProjects()`, sorted by `year` descending then title ascending.
 - No filters, no status badges, no detail route.
 
-### 9.5 Not found (`404`)
+### 9.6 Not found (`404`)
 
 - `404` label, heading, body, `Go home` button. Rendered in English.
 
@@ -586,7 +702,7 @@ Target: WCAG 2.2 AA.
 ## 12. SEO and metadata
 
 - `site` in `astro.config.mjs` is `https://astroz.org`; absolute URLs derive from `Astro.site`.
-- Per-route titles: `Astroz`, `Blog | Astroz`, `Projects | Astroz`.
+- Per-route titles: `Astroz`, `About | Astroz`, `Blog | Astroz`, `Projects | Astroz`.
 - Meta descriptions are the shipped Indonesian strings `Artikel Astroz` and `Inisiatif Astroz Org`,
   because that is what the original site published.
 - Canonical URLs are unprefixed. There are no `hreflang` alternates.
@@ -620,17 +736,18 @@ Target: WCAG 2.2 AA.
 src/
   components/
     atoms/        code-block.astro, mdx-a.astro, mdx-img.astro, social-icon.astro
-    molecules/    blog-row.astro, project-card.astro, section-header.astro,
-                  social-card.astro, theme-toggle.svelte
+    molecules/    blog-row.astro, blog-card.astro, contact-cta.astro, project-card.astro,
+                  section-header.astro, theme-toggle.svelte
     organisms/    site-header.astro, site-footer.astro, mobile-nav.svelte
     ui/           vendored shadcn-svelte primitives
     mdx-components.ts
   layouts/        base-layout.astro, post-layout.astro
-  lib/            site.ts, blog.ts, projects.ts, social.ts, feed.ts,
+  lib/            site.ts, blog.ts, projects.ts, feed.ts,
                   og-font.ts, html-entities.ts, utils.ts
   pages/
     404.astro
     index.astro
+    about.astro
     blog/index.astro
     blog/[slug].astro
     projects/index.astro
@@ -639,9 +756,9 @@ src/
   styles/global.css
   content.config.ts
 public/
-  blog/*.mdx
+  about/origin.jpg
+  blog/*.mdx, blog/images/*
   projects/*.mdx
-  social/*.mdx, social/images/*
   fonts/, opengraph-image.png, favicon.png, apple-touch-icon.png, _redirects
 ```
 
@@ -649,9 +766,13 @@ public/
 
 ## 15. Acceptance checklist
 
-- [ ] Three top-level routes: Home, Blog, Projects. No Photos, no Donate route, no project detail.
-- [ ] Home renders hero, pillars and mission, workflow, social feed, blog preview, and CTA in
-      that order.
+- [ ] Four top-level routes: Home, About, Blog, Projects. No Photos, no Donate route, no project
+      detail.
+- [ ] About page renders the intro with the facts row, the chapter index, the origin image, the
+      beginning, three paths, the founding, and what we believe in that order, with no find-us band
+      and no CTA.
+- [ ] About carries no founder initials, monograms, or per-founder year labels.
+- [ ] Home renders hero, pillars and mission, workflow, blog preview, and CTA in that order.
 - [ ] The hero is a single column and reads cleanly at 390px.
 - [ ] Every user-visible string comes from the dictionaries; key sets are identical.
 - [ ] No copy outside the restored original text and the specified UI strings.

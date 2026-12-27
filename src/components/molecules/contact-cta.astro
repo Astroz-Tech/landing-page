@@ -1,0 +1,45 @@
+---
+import { buttonVariants } from "$lib/components/ui/button/index";
+import { site } from "../../lib/site";
+
+interface Props {
+  heading?: string;
+  label?: string;
+}
+
+const {
+  heading = "Have a problem worth building on? Tell us about it.",
+  label = "Email us",
+} = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+  <div class="reveal relative rounded-lg border border-border bg-card">
+    <span class="cta-tick left-0 top-0 border-l border-t" aria-hidden="true"></span>
+    <span class="cta-tick right-0 top-0 border-r border-t" aria-hidden="true"></span>
+    <span class="cta-tick bottom-0 left-0 border-b border-l" aria-hidden="true"></span>
+    <span class="cta-tick bottom-0 right-0 border-b border-r" aria-hidden="true"></span>
+
+    <div class="flex flex-col items-center p-8 text-center md:p-12 lg:p-16">
+      <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-primary">
+        GET IN TOUCH
+      </p>
+      <h2
+        class="mt-5 max-w-[30ch] font-semibold text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[1.15] tracking-[-0.025em] text-balance"
+      >
+        {heading}
+      </h2>
+
+      <a
+        href={`mailto:${site.email}`}
+        class={buttonVariants({
+          size: "lg",
+          class:
+            "reveal reveal-2 mt-10 w-full font-semibold duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:w-auto md:mt-12",
+        })}
+      >
+        {label}
+      </a>
+    </div>
+  </div>
+</section>
